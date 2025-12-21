@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "468029316714",
+    "firebase_url": "https://cooking-mama-2db36-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "cooking-mama-2db36",
+    "storage_bucket": "cooking-mama-2db36.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:468029316714:android:8593f2500adc92fd0b3413",
+        "android_client_info": {
+          "package_name": "com.ghifarie.cookingmama"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKDFi4iRozXxGCtZd9JKfB-yZj30CnAdk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
