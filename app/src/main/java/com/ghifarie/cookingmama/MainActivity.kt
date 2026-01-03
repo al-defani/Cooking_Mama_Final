@@ -1,6 +1,5 @@
 package com.ghifarie.cookingmama
 
-import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
@@ -34,12 +33,16 @@ class MainActivity : AppCompatActivity() {
                     loadFragment(HomeFragment())
                     true
                 }
+                R.id.nav_market -> { // ID baru untuk menu Maps
+                    loadFragment(MarketFragment())
+                    true
+                }
                 R.id.nav_resepku -> {
                     loadFragment(ResepKuFragment())
                     true
                 }
                 R.id.nav_profile -> {
-                    loadFragment(ProfileFragment()) 
+                    loadFragment(ProfileFragment())
                     true
                 }
                 else -> false

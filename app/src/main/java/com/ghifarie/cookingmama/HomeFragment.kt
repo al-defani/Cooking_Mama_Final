@@ -98,12 +98,6 @@ class HomeFragment : Fragment() {
             val query = binding.etSearch.text.toString().trim()
             performSearch(query)
         }
-
-        // 7. LIHAT SEMUA KATEGORI
-        binding.tvCategorySeeAll.setOnClickListener {
-            val intent = Intent(context, CategoryActivity::class.java)
-            startActivity(intent)
-        }
     }
 
     // --- SETUP RECYCLER VIEW ---

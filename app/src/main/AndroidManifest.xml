@@ -4,7 +4,11 @@
     <uses-permission android:name="android.permission.INTERNET"/>
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
+
     <application
+
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -28,15 +32,15 @@
         <activity
             android:name=".RegisterActivity"
             android:exported="false" />
-        <activity
-            android:name=".CategoryActivity"
-            android:exported="false" />
         <activity android:name=".DetailRecipeActivity" />
         <activity android:name=".DetailUserRecipeActivity" />
         <activity android:name=".AddEditRecipeActivity"/>
         <activity android:name=".SettingsActivity" />
         <activity android:name=".SearchResultActivity" />
         <activity android:name=".EditProfileActivity"/>
+        <meta-data
+            android:name="com.google.android.geo.API_KEY"
+            android:value="AIzaSyAIC0rs287cO326yYAEhkH_6407HF3pXC4" />
     </application>
 
 </manifest>

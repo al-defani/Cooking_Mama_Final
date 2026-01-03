@@ -2,6 +2,8 @@ package com.ghifarie.cookingmama
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.InputType
+import android.view.MotionEvent
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
 import com.ghifarie.cookingmama.databinding.ActivityLoginBinding
@@ -12,15 +14,36 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
     private lateinit var auth: FirebaseAuth
 
+    private var isPasswordVisible = false // STATUS PASSWORD
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         binding = ActivityLoginBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        // Init Firebase Auth
         auth = FirebaseAuth.getInstance()
 
-        // 1. Tombol Login
+        // =============================
+        // 👁️ TOGGLE SHOW / HIDE PASSWORD
+        // =============================
+        binding.etPasswordLogin.setOnTouchListener { _, event ->
+            if (event.action == MotionEvent.ACTION_UP) {
+                val drawableEnd = 2
+                val drawable = binding.etPasswordLogin.compoundDrawables[drawableEnd]
+
+                if (drawable != null &&
+                    event.rawX >= (binding.etPasswordLogin.right - drawable.bounds.width())
+                ) {
+                    togglePassword()
+                    return@setOnTouchListener true
+                }
+            }
+            false
+        }
+
+        // =============================
+        // TOMBOL LOGIN
+        // =============================
         binding.btnLogin.setOnClickListener {
             val email = binding.etEmailLogin.text.toString().trim()
             val password = binding.etPasswordLogin.text.toString().trim()
@@ -32,64 +55,76 @@ class LoginActivity : AppCompatActivity() {
             }
         }
 
-        // 2. Link ke Register
+        // =============================
+        // KE REGISTER
+        // =============================
         binding.tvRegisterNow.setOnClickListener {
-            val intent = Intent(this, RegisterActivity::class.java)
-            startActivity(intent)
+            startActivity(Intent(this, RegisterActivity::class.java))
             finish()
         }
 
-        // 3. Link Lupa Password (FITUR BARU)
+        // =============================
+        // LUPA PASSWORD
+        // =============================
         binding.tvForgotPassword.setOnClickListener {
             val email = binding.etEmailLogin.text.toString().trim()
-
             if (email.isEmpty()) {
-                binding.etEmailLogin.error = "Masukkan email Anda di sini dulu!"
-                binding.etEmailLogin.requestFocus()
-                Toast.makeText(this, "Mohon isi email untuk reset password", Toast.LENGTH_SHORT).show()
+                binding.etEmailLogin.error = "Masukkan email dulu"
             } else {
                 resetPassword(email)
             }
         }
     }
 
-    // --- Fungsi Login ---
+    // 👁️ LOGIKA TOGGLE PASSWORD
+    private fun togglePassword() {
+        if (isPasswordVisible) {
+            binding.etPasswordLogin.inputType =
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_PASSWORD
+            binding.etPasswordLogin.setCompoundDrawablesWithIntrinsicBounds(
+                0, 0, R.drawable.ic_eye_closed, 0
+            )
+        } else {
+            binding.etPasswordLogin.inputType =
+                InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_VARIATION_VISIBLE_PASSWORD
+            binding.etPasswordLogin.setCompoundDrawablesWithIntrinsicBounds(
+                0, 0, R.drawable.ic_eye_open, 0
+            )
+        }
+
+        binding.etPasswordLogin.setSelection(binding.etPasswordLogin.text.length)
+        isPasswordVisible = !isPasswordVisible
+    }
+
+    // =============================
+    // LOGIN FIREBASE
+    // =============================
     private fun loginWithFirebase(email: String, password: String) {
         binding.btnLogin.isEnabled = false
         binding.btnLogin.text = "Loading..."
 
         auth.signInWithEmailAndPassword(email, password)
-            .addOnSuccessListener { authResult ->
-                val user = authResult.user
-                val name = user?.displayName ?: "Koki"
-
-                Toast.makeText(this, "Login Berhasil, Halo $name!", Toast.LENGTH_SHORT).show()
-
-                val intent = Intent(this, MainActivity::class.java)
-                intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
-                startActivity(intent)
+            .addOnSuccessListener {
+                startActivity(Intent(this, MainActivity::class.java))
                 finish()
             }
-            .addOnFailureListener { exception ->
+            .addOnFailureListener {
                 binding.btnLogin.isEnabled = true
                 binding.btnLogin.text = "Login"
-                Toast.makeText(this, "Gagal: ${exception.message}", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, it.message, Toast.LENGTH_LONG).show()
             }
     }
 
-    // --- Fungsi Reset Password (BARU) ---
+    // =============================
+    // RESET PASSWORD
+    // =============================
     private fun resetPassword(email: String) {
-        // Tampilkan loading kecil (opsional) atau Toast
-        Toast.makeText(this, "Mengirim link reset...", Toast.LENGTH_SHORT).show()
-
         auth.sendPasswordResetEmail(email)
             .addOnSuccessListener {
-                // Jika sukses terkirim
-                Toast.makeText(this, "Link reset password telah dikirim ke email $email", Toast.LENGTH_LONG).show()
+                Toast.makeText(this, "Link reset dikirim ke email", Toast.LENGTH_LONG).show()
             }
-            .addOnFailureListener { e ->
-                // Jika gagal (misal email tidak terdaftar atau format salah)
-                Toast.makeText(this, "Gagal kirim link: ${e.message}", Toast.LENGTH_LONG).show()
+            .addOnFailureListener {
+                Toast.makeText(this, it.message, Toast.LENGTH_LONG).show()
             }
     }
 }

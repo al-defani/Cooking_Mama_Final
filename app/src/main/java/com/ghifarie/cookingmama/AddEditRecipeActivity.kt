@@ -63,8 +63,6 @@ class AddEditRecipeActivity : AppCompatActivity() {
                 // Simpan URL lama biar tidak hilang kalau user cuma edit teks
                 oldImageUrl = recipe.imageUrl
 
-                // TODO: Jika kamu punya library gambar (Glide/Picasso), bisa load gambar lama ke ImageView disini
-
                 binding.btnSaveRecipe.text = "Update Resep"
             }
         }
